@@ -10,7 +10,7 @@ Run the **550B-parameter (`inclusionAI/Ling-3.3-flash`, hybrid KDA + MLA + Baili
 |---|---:|---|
 | **Checkpoint & Pinned Weight SHA** | **`178.12 GiB`** | [`BobClawblaw/Ling-3.3-flash-EXL3-2.5bpw-mul1`](https://huggingface.co/BobClawblaw/Ling-3.3-flash-EXL3-2.5bpw-mul1) @ `9df8bfde36be` (`178.08 GiB` weights, universal FP8 backbone) |
 | **Official Drafter** | **BF16 DSpark** | [`inclusionAI/Ling-3.3-flash-dspark`](https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark) (clean weights `5f452e1905d3`, config `209b980dcb8f`, `block_size=5`) |
-| **Engine PR & Commit** | **PR `#12050` (`c46be54ed9`)** | [`cantkow/TensorFold`](https://github.com/cantkow/TensorFold) `pr/ling33-cuda-dspark-quant` (measured run commit `b73f0d4996`) |
+| **Engine PR & Commit** | **PR `#12050` (`f4116db4ef`)** | [`cantkow/TensorFold`](https://github.com/cantkow/TensorFold) `pr/ling33-cuda-dspark-quant` (measured run commit `b73f0d4996`) |
 | **Cluster Residency / Free RAM** | **`101.52 GiB` / Rank (`9.5` / `13 GiB` free)** | `262,144`-token context (`3.02 GiB` KV per stream), Qwen3-MoE-ViT vision tower, DSpark drafter, TP=2 RoCE RDMA |
 | **Speculative Decode** | **`33.0 tok/s` (`2.23x`)** | vs `14.8 tok/s` plain (`37.7` code, `36.1` structured), **`4/4` EXACT** greedy parity, `3.18 tok/rnd`, `56%` accept, `96.4 ms/rnd` |
 | **Cold Prefill (`4.1K / 16.4K / 32.8K`)** | **`550.3 / 411.7 / 335.7 tok/s (4.1K / 16.4K / 32.8K)`** | 4,140 tok: 550.3 tok/s (7.52s); 16,428 tok: 411.7 tok/s (39.90s); 32,814 tok: 335.7 tok/s (97.74s) |
@@ -59,7 +59,7 @@ hf download inclusionAI/Ling-3.3-flash-dspark config.json \
 git clone --branch pr/ling33-cuda-dspark-quant --single-branch \
   https://github.com/cantkow/TensorFold.git ~/TensorFold
 cd ~/TensorFold
-git checkout c46be54ed9
+git checkout f4116db4ef
 zig build native -Dnvcc="$(command -v nvcc)" -Dsm=121 -Doptimize=ReleaseFast
 mkdir -p ~/bin && cp zig-out/native/bin/tensorfold-native ~/bin/tensorfold-native
 scp ~/bin/tensorfold-native 10.0.0.30:~/bin/tensorfold-native
