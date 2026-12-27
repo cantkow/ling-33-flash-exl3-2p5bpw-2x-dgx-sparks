@@ -146,9 +146,26 @@ Live interactive results (side-by-side Before/After replies and full Chain of Th
 | structured | 18/18 obey, drafted == plain 12/12; a bad regex -> 400 |
 | tools | 5/5 tool cases right |
 
+## WebGL2 GPU Demos, Torchlight Depths & 3D Voxel Suites
+
+All five core WebGL2 GPU shaders (`demo-suite`), the self-playing 3D isometric game (`torchlight-depths`), and all three 3D voxel scenes (`voxel`, `voxel-coral`, `voxel-demo94`) were measured in both Thinking Off (`direct`) and Thinking On (`thinking`) modes and published to [`recipes.c21r.com`](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/).
+
+| Suite / Scene | Run | First-Shot Pass | Rendered | Notes & Live Link |
+|---|---|---:|---:|---|
+| `black-hole-lensing` | [`20261227-021623-demo-suite`](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/20261227-021623-demo-suite/) | **1/2** | **1/2** | Direct PASS (32.3 tok/s, `zfight=0px`), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/black-hole-lensing.direct.scene.html) |
+| `fractal-golden-cathedral` | `20261227-021623-demo-suite` | 0/2 | **1/2** | Thinking rendered (45.1 tok/s), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/fractal-golden-cathedral.thinking.scene.html) |
+| `gpu-curl-particles` | `20261227-021623-demo-suite` | 0/2 | **2/2** | Both modes rendered (62.1 tok/s avg), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/gpu-curl-particles.thinking.scene.html) |
+| `chrome-glass-kinetics` | `20261227-021623-demo-suite` | 0/2 | **1/2** | Thinking rendered (35.2 tok/s), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/chrome-glass-kinetics.thinking.scene.html) |
+| `navier-stokes-cymatics` | `20261227-021623-demo-suite` | 0/2 | **1/2** | Thinking rendered (30.4 tok/s), [Live Demo](https://recipes.c21r.com/demos/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/navier-stokes-cymatics.thinking.scene.html) |
+| `torchlight-depths` | [`20261227-065719-torchlight-depths`](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/20261227-065719-torchlight-depths/) | 0/2 | **2/2** | Direct 60.2 FPS (dist 16.82, 53.9 tok/s avg), [Play Live](https://recipes.c21r.com/demos/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/torchlight-depths.direct.scene.html) |
+| `terraced-aqueduct-glasshouse` | [`20261227-084717-voxel`](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/20261227-084717-voxel/) | 0/2 | **2/2** | Both modes `zfight=0px`, thinking `dup=0` (32.9 tok/s avg), [3D Scene](https://recipes.c21r.com/voxel/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/terraced-aqueduct-glasshouse.thinking.scene.html) |
+| `sunken-coral-metro` | [`20261227-093142-voxel-coral`](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/20261227-093142-voxel-coral/) | 0/2 | **2/2** | Thinking `zfight=0px`, `cop=0`, `dup=0` (54.8 tok/s avg), [3D Scene](https://recipes.c21r.com/voxel/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/sunken-coral-metro.thinking.scene.html) |
+| `second-voxelity-94` | [`20261227-101855-voxel-demo94`](https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/20261227-101855-voxel-demo94/) | 0/2 | 0/2 | 33.2 tok/s avg (render error direct, length limit thinking) |
+
 ## Related Links
 
 - **Live Target Dossier:** https://recipes.c21r.com/target/ling-33-flash-exl3-2p5bpw-dspark-2x-dgx-spark-roce/
+- **Ling-3.3-flash Family Hub & Live Demos:** https://recipes.c21r.com/models/ling-3-3-flash/ | [WebGL2 Demos](https://recipes.c21r.com/modalities/demos/) | [3D Voxels](https://recipes.c21r.com/modalities/voxel/) | [3D Games](https://recipes.c21r.com/modalities/games/)
 - **Universal Weights (Hugging Face):** https://huggingface.co/BobClawblaw/Ling-3.3-flash-EXL3-2.5bpw-mul1
 - **Single-Node Apple M5 Ultra 512 GB Recipe:** https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-m5-ultra
 - **2x DGX Spark FITQ 2.0 2.5 bpw (`fq2p5`) Recipe:** https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-2x-dgx-sparks
